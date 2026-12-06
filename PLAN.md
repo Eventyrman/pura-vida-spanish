@@ -100,9 +100,20 @@ This phase matters most for us as beginners.
 - [ ] **Our own scenes:** add role-plays for the places we've actually booked (hotels, tours, transfers) and the questions we'll really need
 - [ ] **Phrase of the day** on the opening screen
 - [ ] **Your own phrases:** add a phrase from the phone itself, without editing `data.js`
+- [ ] **Verb practice:** a drill for the verbs a traveller actually uses, so you can say new things instead of only set phrases.
+  - **Verbs (about 20):** ser, estar, tener, ir, querer, poder, necesitar, haber (*hay*), gustar, hacer, saber, venir, dar, decir, hablar, comer, tomar, pagar, buscar, llegar
+  - **Tenses:** present, simple past (*fui, comimos*) and the near future with *ir a* (*vamos a pagar*). That covers most of what you'll need to say.
+  - **People:** *yo*, *usted*, *nosotros* and *ustedes*. No *vosotros*, which isn't used in Latin America. Costa Ricans use *usted* far more than *tú*, so *tú* can be added later if wanted.
+  - **Two kinds of question:** a bare form ("nosotros · tener · present" → *tenemos*), and a short sentence with a gap ("¿___ (poder) usted ayudarme?" → *puede*)
+  - Answer by **typing** (marked with `checkTyped()`) or by **saying it** (marked with `score()`), and hear the right answer each time
+  - Write the full conjugation tables into a `VERBS` list in `data.js`, not code that works the forms out, because the most useful verbs are irregular
+  - Show each learner's weakest verbs and tenses, and bring those back more often, as the phrase cards do
 
 **Prompt:**
 > We're staying at [places] and doing [tours]. Write three new role-play scenes for these in the same format as data.js, using Costa Rican usage. Flag any Spanish you're not sure about so we can check it.
+
+**Prompt for verb practice:**
+> Let's build verb practice from Phase 5. First, plan the VERBS format in data.js and how the drill will pick questions, and show me two sample verbs with their full tables. Once I've checked them, write the rest and then build the drill.
 
 ---
 
