@@ -15,6 +15,9 @@ const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)};
 const name=i=>S.names[i]||(i?"Partner":"You");
 const byId=Object.fromEntries(P.map(p=>[p[0],p]));
+// "What's new" line on the Plan tab. Change it whenever you bump VERSION in sw.js,
+// so you can tell at a glance that an update has reached the phone.
+const WHATS_NEW={v:"v4",date:"6 Dec 2026",text:"Slow audio now says one word at a time, with a short pause between words."};
 
 /* ---------- saving: on this device only ---------- */
 function save(){S.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -181,6 +184,7 @@ function book(){
 /* ---------- plan ---------- */
 function plan(){
  const n=Number($("days").textContent)||0,w=Math.floor(n/7);
+ $("whatsNew").innerHTML=`<b>What's new · ${esc(WHATS_NEW.v)}</b> <span>${esc(WHATS_NEW.date)}</span><br>${esc(WHATS_NEW.text)}`;
  $("planIntro").textContent=`About ${w} weeks to go. Duolingo has given you vocabulary and grammar; what's missing is saying things clearly and understanding fast replies. Each phase below shifts more of the work from reading to talking.`;
  const m=new Date().getMonth();
  const ph=[

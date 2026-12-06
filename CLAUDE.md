@@ -35,7 +35,7 @@ Main features:
 | `manifest.webmanifest`, `icons/` | Install metadata |
 
 ## Rules
-1. **Bump `VERSION` in `sw.js` on every change you ship**, or phones keep the old version.
+1. **Bump `VERSION` in `sw.js` on every change you ship**, or phones keep the old version. Update `WHATS_NEW` at the top of `app.js` to match, so the Plan tab shows which version the phone is running.
 2. Keep content in `data.js` and logic in `app.js`.
 3. Escape any text before it goes into HTML strings with `esc()`. Existing code builds HTML with template strings.
 4. Design for a **412px-wide phone first**. The bottom tab bar appears below 600px. Tap targets are at least 44px. Check that nothing scrolls sideways.
