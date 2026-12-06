@@ -17,7 +17,7 @@ const name=i=>S.names[i]||(i?"Partner":"You");
 const byId=Object.fromEntries(P.map(p=>[p[0],p]));
 // "What's new" line on the Plan tab. Change it whenever you bump VERSION in sw.js,
 // so you can tell at a glance that an update has reached the phone.
-const WHATS_NEW={v:"v5",date:"6 Dec 2026",text:"New Settings button (top right): names, trip date, slow audio, mic strictness and reset progress."};
+const WHATS_NEW={v:"v6",date:"6 Dec 2026",text:"Fixed the Settings panel layout on phones. Settings (top right): names, trip date, slow audio, mic strictness and reset progress."};
 
 /* ---------- saving: on this device only ---------- */
 function save(){S.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
