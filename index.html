@@ -40,11 +40,8 @@ header p{margin:8px 0 0;color:#c9d9cf;max-width:52ch}
 .count{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:center}
 .count b{font-size:40px;line-height:1;color:var(--sun)}
 .count label{font-size:13px;color:#c9d9cf;display:block}
-.count input{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:4px 8px;font-size:14px}
-.people{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;font-size:14px;color:#c9d9cf}
-.people input{width:9.5em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 10px;min-height:44px}
-.people label.slow{display:flex;gap:8px;align-items:center;margin-left:auto}
-.people label.slow input{width:20px;height:20px;min-height:0}
+.right{display:flex;gap:10px;align-items:center}
+.gear{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
 header svg.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:48px}
 </style>
 <header class="band">
@@ -54,13 +51,10 @@ header svg.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:
     <h1>Pura vida <span>Spanish</span></h1>
     <p>Real conversations for Costa Rica, practised as a pair. Hear it, say it, and get each word checked.</p>
    </div>
-   <div class="count"><b id="days">–</b><div><label>days until Costa Rica</label><input type="date" id="trip" aria-label="Trip date"></div></div>
-  </div>
-  <div class="people">
-   <span>Learners</span>
-   <input id="n0" aria-label="Learner 1 name" maxlength="16">
-   <input id="n1" aria-label="Learner 2 name" maxlength="16">
-   <label class="slow"><input type="checkbox" id="slow"> Slow audio</label>
+   <div class="right">
+    <div class="count"><b id="days">–</b><div><label>days until Costa Rica</label></div></div>
+    <button class="gear" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+   </div>
   </div>
  </div>
  <svg class="hills" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
@@ -79,10 +73,8 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
  header{padding-top:14px;padding-bottom:40px}
  header .top{gap:10px;align-items:center;flex-wrap:nowrap}
  header h1{font-size:26px}header p{display:none}
- .count{padding:8px 12px;gap:10px}.count b{font-size:28px}.count label{font-size:12px}.count input{font-size:12px;padding:2px 4px;max-width:118px}
- .people{margin-top:10px;gap:8px;font-size:13px}.people>span{display:none}
- .people input{width:calc(50% - 4px);min-height:40px;padding:6px 10px}
- .people label.slow{margin-left:0}
+ .count{padding:8px 12px;gap:10px}.count b{font-size:28px}.count label{font-size:12px}
+ .right{gap:8px}
  header svg.hills{height:32px}
  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;gap:0;flex-wrap:nowrap;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
  nav.tabs button{flex:1;padding:6px 2px;font-size:13px;border-radius:10px}
@@ -91,7 +83,7 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
  .toast{bottom:84px}
  .panel>h2{font-size:23px!important}.sub{font-size:14.5px;margin-bottom:14px}
  #scenes{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;margin-inline:-16px;padding-inline:16px}#scenes button{flex:none;scroll-snap-align:start}
- .count label{max-width:7em}.count input{width:104px;padding:2px}
+ .count label{max-width:5.5em}
 }
 .sub{color:var(--muted);margin:6px 0 18px;max-width:65ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
@@ -246,6 +238,44 @@ select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);backgro
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}.toast.on{opacity:1}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px 40px}
 </style>
+<style>
+dialog.set{width:min(520px,calc(100vw - 24px));max-height:90dvh;overflow:auto;border:0;border-radius:22px;padding:22px 20px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px -20px rgba(0,0,0,.5)}
+dialog.set::backdrop{background:rgba(0,0,0,.45)}
+.set h2{font-size:24px}
+.set .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.set fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:16px 0 6px}
+.set legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:8px}
+.set input[type=text],.set input[type=date],.set select{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px}
+.set .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set .opt{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer}
+.set .opt input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--leaf)}
+.set .opt small{display:block;color:var(--muted);font-size:13.5px}
+.set .stack{display:flex;flex-direction:column;gap:10px}
+.danger{background:var(--miss);border-color:var(--miss);color:#fff;font-weight:700}
+</style>
+<dialog class="set" id="settings" aria-labelledby="setTitle">
+ <div class="head"><h2 id="setTitle">Settings</h2><button id="setClose">Done</button></div>
+ <fieldset><legend>Learners</legend>
+  <div class="two"><input type="text" id="n0" aria-label="Learner 1 name" maxlength="16"><input type="text" id="n1" aria-label="Learner 2 name" maxlength="16"></div>
+ </fieldset>
+ <fieldset><legend>Trip date</legend><input type="date" id="trip" aria-label="Trip date"></fieldset>
+ <fieldset><legend>Audio</legend>
+  <label class="opt"><input type="checkbox" id="slow"><span>Slow audio<small>Speaker buttons say one word at a time. Handy while a phrase is new.</small></span></label>
+ </fieldset>
+ <fieldset id="strict"><legend>Mic strictness</legend>
+  <label class="opt"><input type="radio" name="strict" value="relaxed"><span>Relaxed<small>Gives more benefit of the doubt. Good for brand-new phrases or a noisy room.</small></span></label>
+  <label class="opt"><input type="radio" name="strict" value="normal"><span>Normal<small>The standard check.</small></span></label>
+  <label class="opt"><input type="radio" name="strict" value="strict"><span>Strict<small>Words must come through almost exactly. For phrases you already know well.</small></span></label>
+ </fieldset>
+ <fieldset><legend>Reset progress</legend>
+  <div class="stack">
+   <p class="note" style="margin:0">Clears phrase-card progress and pronunciation scores. This can't be undone.</p>
+   <select id="resetWho" aria-label="Whose progress to reset"></select>
+   <input type="text" id="resetOk" placeholder='Type "reset" to confirm' autocomplete="off" autocapitalize="off" aria-label='Type reset to confirm'>
+   <button class="danger" id="doReset" disabled>Reset progress</button>
+  </div>
+ </fieldset>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 <footer>Progress is saved on this device. Prices and times in the scenes are examples for practice.</footer>
 

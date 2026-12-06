@@ -1,7 +1,7 @@
 // Pura Vida Spanish: app logic. Content is in data.js.
 {
 const IV=[0,1,3,7,14,30],K="pura-vida-spanish";
-let S={names:["You","Partner"],trip:"2027-04-01",slow:true,sc:0,i:0,rev:false,swap:false,easy:false,who:0,deck:"all",sdeck:"all",srs:[{},{}],pron:[{},{}],updated:0};
+let S={names:["You","Partner"],trip:"2027-04-01",slow:true,strict:"normal",sc:0,i:0,rev:false,swap:false,easy:false,who:0,deck:"all",sdeck:"all",srs:[{},{}],pron:[{},{}],updated:0};
 try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s)S=Object.assign(S,s);}catch(e){}
 if(!S.pron)S.pron=[{},{}];
 const $=id=>document.getElementById(id);
@@ -17,7 +17,7 @@ const name=i=>S.names[i]||(i?"Partner":"You");
 const byId=Object.fromEntries(P.map(p=>[p[0],p]));
 // "What's new" line on the Plan tab. Change it whenever you bump VERSION in sw.js,
 // so you can tell at a glance that an update has reached the phone.
-const WHATS_NEW={v:"v4",date:"6 Dec 2026",text:"Slow audio now says one word at a time, with a short pause between words."};
+const WHATS_NEW={v:"v5",date:"6 Dec 2026",text:"New Settings button (top right): names, trip date, slow audio, mic strictness and reset progress."};
 
 /* ---------- saving: on this device only ---------- */
 function save(){S.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -71,21 +71,27 @@ const NUM={"2":"dos","4":"cuatro","7":"siete","8":"ocho","10":"diez","11":"once"
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/(\d)[.,](\d)/g,"$1$2").replace(/\d+/g,n=>" "+(NUM[n]||n)+" ").replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);
 function sim(a,b){if(a===b)return 1;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);
  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return 1-p[n]/Math.max(m,n)}
+// Mic strictness: how similar a heard word must be to count as green, and as amber.
+// 1 means identical, 0 means nothing in common. "casa" vs "casado" is about 0.67.
+const STRICT={relaxed:[.75,.45],normal:[.86,.55],strict:[.93,.65]};
 function score(target,heard){
+ const [okAt,closeAt]=STRICT[S.strict]||STRICT.normal;
  const toks=target.split(" / ")[0].replace(/…/g,"").split(/\s+/).filter(t=>norm(t).length);
  const H=norm(heard);let j=0,pts=0,n=0;const rank={ok:0,close:1,miss:2};
  const out=toks.map(tok=>{let worst="ok";for(const w of norm(tok)){n++;let best=0,bi=-1;
    for(let k=j;k<Math.min(H.length,j+3);k++){const s=sim(w,H[k]);if(s>best){best=s;bi=k}}
-   let st="miss";if(best>=.86){st="ok";pts+=1;j=bi+1}else if(best>=.55){st="close";pts+=.5;j=bi+1}
+   let st="miss";if(best>=okAt){st="ok";pts+=1;j=bi+1}else if(best>=closeAt){st="close";pts+=.5;j=bi+1}
    if(rank[st]>rank[worst])worst=st}return[tok,worst]});
  return{pct:Math.round(pts/Math.max(n,1)*100),tokens:out}}
 function resHTML(x){if(!x)return"";const p=x.r.pct;
  const msg=p>=90?"¡Excelente! That came across clearly.":p>=70?"Muy bien. Listen again for any amber or red words.":p>=40?"Getting there. Play it slowly and copy the rhythm.":"Not quite yet. Listen slowly, then say it in small chunks.";
  return `<div class="res"><div class="pct" style="--p:${p}"><span>${p}%</span></div><div><div class="words">${x.r.tokens.map(([w,s])=>`<span class="${s}">${esc(w)}</span>`).join(" ")}</div><div class="note">${esc(msg)} We heard: “${esc(x.heard)}”</div></div></div>`}
 
-/* ---------- header and tabs ---------- */
+/* ---------- header and settings ---------- */
 function header(){
  $("n0").value=S.names[0];$("n1").value=S.names[1];$("trip").value=S.trip;$("slow").checked=S.slow;
+ document.querySelectorAll('[name=strict]').forEach(r=>r.checked=r.value===S.strict);
+ $("resetWho").innerHTML=[0,1].map(i=>`<option value="${i}">${esc(name(i))} only</option>`).join("")+`<option value="both">Both of us</option>`;
  const [y,m,d]=S.trip.split("-").map(Number);const t=new Date();t.setHours(0,0,0,0);
  const n=Math.round((new Date(y,m-1,d)-t)/864e5);$("days").textContent=isNaN(n)?"–":Math.max(n,0);
 }
@@ -194,6 +200,14 @@ function plan(){
   {when:"April, before you fly",t:"Refresh and relax",now:m===3,li:["Phrase cards for Help and health, and Money","One run of every scene each","Accept that you'll get stuck. Pura vida."]}];
  $("phases").innerHTML=ph.map(p=>`<div class="phase ${p.now?"now":""}"><div class="when">${esc(p.when)}${p.now?" · now":""}</div><h3>${esc(p.t)}</h3><ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 }
+function openSettings(){header();$("resetOk").value="";$("doReset").disabled=true;$("settings").showModal()}
+function resetProgress(){
+ const v=$("resetWho").value,who=v==="both"?[0,1]:[+v];
+ who.forEach(i=>{S.srs[i]={};S.pron[i]={}});
+ flip=false;delete R.card;delete R.drill;delete R.rp;sList=[];sPos=0;sCustom=null;save();all();
+ $("resetOk").value="";$("doReset").disabled=true;
+ toast(v==="both"?"Progress reset for both of you":"Progress reset for "+name(+v));
+}
 function all(){header();together();sound();cards();book();plan()}
 
 /* ---------- events ---------- */
@@ -215,6 +229,9 @@ document.addEventListener("click",e=>{
   case"cb":curveball();break;
   case"swap":S.swap=!S.swap;save();together();break;
   case"flip":flip=true;cards();break;
+  case"openSet":openSettings();break;
+  case"setClose":$("settings").close();break;
+  case"doReset":if($("resetOk").value.trim().toLowerCase()==="reset")resetProgress();break;
   case"snext":delete R.drill;if(sCustom)sCustom=null;else sPos++;sound();break;
  }
 });
@@ -223,8 +240,10 @@ $("deck").addEventListener("change",e=>{S.deck=e.target.value;flip=false;delete 
 $("sdeck").addEventListener("change",e=>{S.sdeck=e.target.value;sList=[];sPos=0;sCustom=null;delete R.drill;save();sound()});
 $("q").addEventListener("input",book);
 $("slow").addEventListener("change",e=>{S.slow=e.target.checked;save()});
+document.querySelectorAll('[name=strict]').forEach(r=>r.addEventListener("change",e=>{S.strict=e.target.value;save()}));
+$("resetOk").addEventListener("input",e=>{$("doReset").disabled=e.target.value.trim().toLowerCase()!=="reset"});
 $("trip").addEventListener("change",e=>{if(e.target.value){S.trip=e.target.value;save();header();plan()}});
-["n0","n1"].forEach((id,i)=>$(id).addEventListener("input",e=>{S.names[i]=e.target.value.trim();save();together();cards();sound()}));
+["n0","n1"].forEach((id,i)=>$(id).addEventListener("input",e=>{S.names[i]=e.target.value.trim();save();together();cards();sound();book()}));
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h)});
 
 all();
