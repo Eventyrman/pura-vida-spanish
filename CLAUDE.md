@@ -3,12 +3,15 @@
 ## What this is
 An installable web app (PWA) that helps two beginners learn conversational Spanish before a trip to Costa Rica in April 2027. They use it on **Android phones in Chrome**, installed to the home screen. Both are at roughly Duolingo level 6. Being **understood when speaking** matters as much as learning phrases.
 
+The app **replaces Duolingo** for them, so it must train all three skills: **speaking**, **listening** and **typing**.
+
 Main features:
 - **Practise together:** scripted role-plays. One person is the traveller and the other the local, with random "curveball" lines.
 - **Pronunciation coach:** speak a phrase and get word-by-word feedback (green, amber or red) plus a score.
 - **Phrase cards:** spaced repetition, with a separate deck for each learner.
 - **Phrasebook:** searchable, with Costa Rican usage notes.
 - **Plan:** a study plan in phases up to the trip.
+- **Planned (PLAN.md Phase 3):** typed answers, dictation, a listening drill, numbers, and a daily mixed lesson.
 
 ## The person you're working with
 - They're a data and analytics manager who knows Alteryx, Tableau, SQL and some Python. They're **new to web development and JavaScript.**
@@ -45,6 +48,7 @@ Main features:
 - **Laptop:** right-click `index.html` → *Open with Live Server*, then use Chrome DevTools device mode (Pixel size).
 - **Phone:** push to GitHub, wait for Pages to deploy, then fully close and reopen the installed app.
 - After any change to `score()`, check a few sample phrases still score sensibly. A perfect match should score 100%, and *casa* vs *casado* should count as close, not a match.
+- Typed answers get leeway (full rules in PLAN.md Phase 3). Ignore capitals and punctuation. A missing accent or ñ counts as correct, with a hint (*esta* for *está*). A small typo counts as close (amber). Any ` / ` alternative is accepted. *casa* for *casado* is not correct.
 
 ## Plan
 See `PLAN.md` for the roadmap. Work through it one phase at a time and tick items off as they're done.

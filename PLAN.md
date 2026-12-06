@@ -1,8 +1,8 @@
 # Pura Vida Spanish: build plan
 
-**Goal:** a phone app we both use daily until April, which gets us from Duolingo level 6 to holding simple conversations in Costa Rica and being understood.
+**Goal:** a phone app we both use daily until April, which **replaces Duolingo** and gets us from Duolingo level 6 to holding simple conversations in Costa Rica and being understood. It trains speaking, listening and typing.
 
-**Timing:** the coding should be done by the **end of January**, so that February to April goes on learning Spanish, not building the app. Phases 1 to 3 matter most. Phases 5 and 6 are optional extras.
+**Timing:** the coding should be done by the **end of January**, so that February to April goes on learning Spanish, not building the app. Phases 1 to 4 matter most. Phases 6 and 7 are optional extras.
 
 **How to use this with Claude Code:** do one phase at a time. Start each session by pasting that phase's prompt. Test on your phone, then commit before moving on. Tick the boxes as you go: `- [x]`.
 
@@ -55,7 +55,31 @@
 
 ---
 
-## Phase 3: Make the pronunciation coach better (two weeks)
+## Phase 3: Typing and listening (two weeks)
+
+The app replaces Duolingo, so it has to train all three skills: **speaking**, **listening** and **typing**. Typing is marked with some leeway (see the rules below), because the aim is to know the Spanish, not to type perfectly on a phone keyboard.
+
+- [ ] **A shared `checkTyped()` function** in `app.js` that marks a typed answer word by word, using the leeway rules below. Show the result like the mic result: green, amber or red words, plus the correct answer underneath.
+- [ ] **Type it on phrase cards:** next to "Say it", a "Type it" box. Show the English, type the Spanish. The result suggests a rating (Again / Got it / Easy) that you can override.
+- [ ] **Dictation:** the app says a phrase without showing it, and you type what you heard. This trains listening and spelling together.
+- [ ] **Listening drill:** the app plays a local's line at normal speed, and you pick the meaning or the right reply from 3 or 4 options. Understanding fast replies is our weakest skill.
+- [ ] **Numbers and money:** prices in colones and dollars, times, and how long journeys take. Hear a number and type it, in digits or words.
+- [ ] **Daily lesson:** one button that runs a 10 to 15 minute session mixing speaking, listening and typing, drawn from due cards and weak phrases, with a daily streak. This is what replaces opening Duolingo each day.
+
+**Leeway rules for typed answers:**
+- Capitals, punctuation and `¿ ¡` don't matter.
+- **Missing accents or ñ count as correct**, with a hint: you typed *esta*, the answer is *está*. Accents are awkward on a phone keyboard, but you should still see them.
+- **A small typo counts as close (amber):** one letter wrong in a short word, or two in a long one. Show the correct spelling.
+- A wrong or missing word is red.
+- Any of the alternatives in a phrase (separated by ` / ` in `data.js`) is accepted.
+- The score works like the mic score, so the same green, amber and red colours mean the same thing everywhere.
+
+**Prompt:**
+> Let's do Phase 3, item 1: a checkTyped() function that marks a typed Spanish answer with the leeway rules in PLAN.md. Explain how it will differ from score(), show me some example answers and the marks they'd get, then build it.
+
+---
+
+## Phase 4: Make the pronunciation coach better (two weeks)
 
 This phase matters most for us as beginners.
 
@@ -67,15 +91,13 @@ This phase matters most for us as beginners.
 - [ ] **Practise these next:** list each learner's 5 weakest phrases at the top of the Sounds tab
 
 **Prompt:**
-> Let's do Phase 3, item 1: tapping a red or amber word in the pronunciation result plays just that word slowly. Explain how you'll change the result display and the say() function, then build it.
+> Let's do Phase 4, item 1: tapping a red or amber word in the pronunciation result plays just that word slowly. Explain how you'll change the result display and the say() function, then build it.
 
 ---
 
-## Phase 4: Make it ours (ongoing through January)
+## Phase 5: Make it ours (ongoing through January)
 
 - [ ] **Our own scenes:** add role-plays for the places we've actually booked (hotels, tours, transfers) and the questions we'll really need
-- [ ] **Listening drill:** the app plays a local's line at normal speed, and you pick or say the right reply. Understanding fast replies is our weakest skill.
-- [ ] **Numbers and money:** prices in colones and dollars, times, and how long journeys take. Hear a number and type it.
 - [ ] **Phrase of the day** on the opening screen
 - [ ] **Your own phrases:** add a phrase from the phone itself, without editing `data.js`
 
@@ -84,18 +106,18 @@ This phase matters most for us as beginners.
 
 ---
 
-## Phase 5 (optional): Learn better engineering habits
+## Phase 6 (optional): Learn better engineering habits
 
 Good practice for a move into engineering, but not needed for the trip.
 
-- [ ] **Tests for `score()`:** move it into its own file and write tests with `node --test` (needs Node.js installed)
+- [ ] **Tests for `score()`:** move it and `checkTyped()` into their own file and write tests with `node --test` (needs Node.js installed)
 - [ ] **Split `app.js` into modules** (ES modules, no build step)
 - [ ] **Automatic tests:** a GitHub Action that runs the tests on every push
 - [ ] Write a short `ARCHITECTURE.md` in your own words: explaining the design is the best test of whether you understand it
 
 ---
 
-## Phase 6 (optional): Bigger features
+## Phase 7 (optional): Bigger features
 
 - [ ] **Shared progress:** sync scores between our two phones with Firebase (free tier), so we can see each other's progress. This needs accounts and a privacy check.
 - [ ] **Play Store:** wrap the app with **Bubblewrap**, as a Trusted Web Activity, if we ever want it on Google Play
