@@ -10,16 +10,16 @@
 
 ## Phase 0: Set up the laptop (one evening)
 
-- [ ] Install **Git for Windows**: https://git-scm.com/downloads/win (accept the defaults)
-- [ ] Install **VS Code**: https://code.visualstudio.com, plus the **Live Server** extension
-- [ ] Install **Claude Code**. Pick one:
+- [x] Install **Git for Windows**: https://git-scm.com/downloads/win (accept the defaults)
+- [x] Install **VS Code**: https://code.visualstudio.com, plus the **Live Server** extension
+- [x] Install **Claude Code**. Pick one:
   - the **Claude desktop app** for Windows (open the **Code** tab), or
   - the **Claude Code extension** in VS Code (search *Claude Code* in Extensions), or
   - the terminal: open PowerShell and run `irm https://claude.ai/install.ps1 | iex`, then open a new window and run `claude --version`
 
   Docs: https://code.claude.com/docs/en/overview
-- [ ] Create a free **GitHub** account
-- [ ] Put this folder somewhere like `Documents\pura-vida-app` and open it in VS Code and Claude Code
+- [x] Create a free **GitHub** account
+- [x] Put this folder somewhere like `Documents\pura-vida-app` and open it in VS Code and Claude Code
 
 **First prompt:**
 > Read CLAUDE.md and PLAN.md. Then walk me through how this project fits together: what each file does and how a tap on "Say it" turns into a score. Keep it beginner-friendly. Then set up git for this folder and make the first commit.
@@ -29,13 +29,13 @@
 ## Phase 1: Get v1 onto both phones (a week)
 
 - [ ] Run it locally with Live Server and click through every tab
-- [ ] Create the GitHub repository `pura-vida-spanish` and push the code
-- [ ] Turn on **GitHub Pages** (Settings → Pages → main / root)
-- [ ] Install the app on both Android phones from Chrome
+- [x] Create the GitHub repository `pura-vida-spanish` and push the code
+- [x] Turn on **GitHub Pages** (Settings → Pages → main / root)
+- [x] Install the app on both Android phones from Chrome
 - [ ] Field test on both phones and note what goes wrong in `ISSUES.md`:
-  - [ ] The mic asks for permission, then scores a phrase
+  - [x] The mic asks for permission, then scores a phrase
   - [ ] The speaker button uses a Spanish voice (if not, install one in the phone's text-to-speech settings)
-  - [ ] The app opens in flight mode
+  - [x] The app opens in flight mode
   - [ ] Progress is still there after closing the app
   - [ ] Nothing is cut off or too small to tap
 
