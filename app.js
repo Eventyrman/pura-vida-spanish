@@ -22,13 +22,18 @@ function save(){S.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(S
 /* ---------- voice: the phone's own Spanish text-to-speech ---------- */
 function bvoice(){try{const vs=speechSynthesis.getVoices();for(const p of["es-CR","es-MX","es-US","es-419","es-"]){const v=vs.find(v=>v.lang.replace("_","-").startsWith(p));if(v)return v}}catch(e){}return null}
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
-// Slow mode speaks one word at a time. Android's voices barely react to a lower rate on its own,
-// but separate words always come out with a gap between them, so the slowdown is easy to hear.
+// Slow mode speaks one word at a time, with a pause after each. Android's voices barely react
+// to a lower rate on its own, but a pause between words always makes the slowdown easy to hear.
+// sayRun counts calls to say(): a newer call stops an older one before its next word.
+// curUtt keeps the current word alive; otherwise Chrome can tidy it away and onend never fires.
+const PAUSE=350;let sayRun=0,curUtt=null;
 function say(t,slow){const x=t.replace(/…/g,"").split(" / ").join(". ");
- const isSlow=slow!==undefined?slow:S.slow,parts=isSlow?x.split(/\s+/).filter(Boolean):[x];
+ const isSlow=slow!==undefined?slow:S.slow,parts=isSlow?x.split(/\s+/).filter(Boolean):[x],run=++sayRun;
  try{const v=bvoice();speechSynthesis.cancel();
-  for(const p of parts){const u=new SpeechSynthesisUtterance(p);u.lang="es-CR";if(v)u.voice=v;else u.lang="es-ES";
-   u.rate=isSlow?0.6:1;speechSynthesis.speak(u)}}catch(e){toast("Audio isn't available in this browser")}}
+  const next=k=>{if(run!==sayRun||k>=parts.length)return;
+   const u=new SpeechSynthesisUtterance(parts[k]);u.lang="es-CR";if(v)u.voice=v;else u.lang="es-ES";
+   u.rate=isSlow?0.6:1;u.onend=()=>setTimeout(()=>next(k+1),PAUSE);curUtt=u;speechSynthesis.speak(u)};
+  next(0)}catch(e){toast("Audio isn't available in this browser")}}
 
 /* ---------- pronunciation checking with the browser's speech recognition ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;

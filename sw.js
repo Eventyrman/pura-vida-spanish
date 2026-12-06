@@ -1,7 +1,7 @@
 // Service worker: lets the app open offline.
 // IMPORTANT: when you change any file, bump the version number below,
 // otherwise phones may keep showing the old version.
-const VERSION = "pura-vida-v2";
+const VERSION = "pura-vida-v3";
 
 const FILES = [
   "./",
