@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pura Vida Spanish</title>
+<meta name="theme-color" content="#12452f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging coach for two beginners; practical over decorative.
+   IDEA: a well-thumbed travel phrasebook crossed with a script you read aloud together.
+   PICTURE: the working card itself: big cue, a mic, and every word lit green, amber or red.
+   COLOUR and TYPE: rainforest green band, sand paper, toucan-yellow accent; Lexend throughout.
+   LAYOUT: modest header with countdown, tabs, one working tool per tab, stacks below 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0e1a15);--ink:light-dark(#14231c,#ecf1ec);--muted:light-dark(#56665d,#9fb0a6);--card:light-dark(#ffffff,#15251e);--line:light-dark(#e4dccb,#2a3d34);--band:light-dark(#12452f,#0a2a1d);--leaf:light-dark(#1f7a4d,#62d196);--sun:#ffb81c;--sunink:#1b1300;--soft:light-dark(#f1ece0,#1b2e25);--ok:light-dark(#1f7a4d,#62d196);--close:light-dark(#b86e00,#ffc24d);--miss:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#f3f6ef;position:relative;padding-bottom:56px}
+header .top{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:700}
+header h1 span{color:var(--sun)}
+header p{margin:8px 0 0;color:#c9d9cf;max-width:52ch}
+.count{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;display:flex;gap:14px;align-items:center}
+.count b{font-size:40px;line-height:1;color:var(--sun)}
+.count label{font-size:13px;color:#c9d9cf;display:block}
+.count input{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:4px 8px;font-size:14px}
+.people{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;font-size:14px;color:#c9d9cf}
+.people input{width:9.5em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 10px;min-height:44px}
+.people label.slow{display:flex;gap:8px;align-items:center;margin-left:auto}
+.people label.slow input{width:20px;height:20px;min-height:0}
+header svg.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:48px}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Pura vida <span>Spanish</span></h1>
+    <p>Real conversations for Costa Rica, practised as a pair. Hear it, say it, and get each word checked.</p>
+   </div>
+   <div class="count"><b id="days">–</b><div><label>days until Costa Rica</label><input type="date" id="trip" aria-label="Trip date"></div></div>
+  </div>
+  <div class="people">
+   <span>Learners</span>
+   <input id="n0" aria-label="Learner 1 name" maxlength="16">
+   <input id="n1" aria-label="Learner 2 name" maxlength="16">
+   <label class="slow"><input type="checkbox" id="slow"> Slow audio</label>
+  </div>
+ </div>
+ <svg class="hills" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 48V30C120 8 220 6 330 24S520 44 640 22 860 0 980 18 1140 36 1200 26V48Z" style="fill:var(--leaf);opacity:.35"/>
+  <path d="M0 48V38C160 22 300 28 430 36S700 30 820 34 1080 44 1200 36V48Z" style="fill:var(--bg)"/>
+ </svg>
+</header>
+
+<style>
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:-8px 0 20px}
+nav.tabs button{border:0;background:transparent;font-weight:500;color:var(--muted);padding:8px 14px}
+nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel[hidden]{display:none}
+.sm{display:none}
+@media(max-width:600px){
+ header{padding-top:14px;padding-bottom:40px}
+ header .top{gap:10px;align-items:center;flex-wrap:nowrap}
+ header h1{font-size:26px}header p{display:none}
+ .count{padding:8px 12px;gap:10px}.count b{font-size:28px}.count label{font-size:12px}.count input{font-size:12px;padding:2px 4px;max-width:118px}
+ .people{margin-top:10px;gap:8px;font-size:13px}.people>span{display:none}
+ .people input{width:calc(50% - 4px);min-height:40px;padding:6px 10px}
+ .people label.slow{margin-left:0}
+ header svg.hills{height:32px}
+ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;gap:0;flex-wrap:nowrap;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav.tabs button{flex:1;padding:6px 2px;font-size:13px;border-radius:10px}
+ .lg{display:none}.sm{display:inline}
+ body{padding-bottom:84px}
+ .toast{bottom:84px}
+ .panel>h2{font-size:23px!important}.sub{font-size:14.5px;margin-bottom:14px}
+ #scenes{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;margin-inline:-16px;padding-inline:16px}#scenes button{flex:none;scroll-snap-align:start}
+ .count label{max-width:7em}.count input{width:104px;padding:2px}
+}
+.sub{color:var(--muted);margin:6px 0 18px;max-width:65ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{font-size:15px}
+.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:var(--bg)}
+.say{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0;color:var(--leaf);flex:none}
+.primary{background:var(--sun);border-color:var(--sun);color:var(--sunink);font-weight:700}
+.mic{display:inline-flex;gap:8px;align-items:center;background:var(--leaf);border-color:var(--leaf);color:var(--bg);font-weight:500}
+.mic.on{background:var(--miss);border-color:var(--miss);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--miss) 25%,transparent)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--muted)}
+.live{font-size:15px;color:var(--muted);font-style:italic;min-height:1.4em;margin-top:10px}
+.res{display:flex;gap:16px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--soft)}
+.pct{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px;background:conic-gradient(var(--leaf) calc(var(--p)*1%),var(--line) 0)}
+.pct span{width:54px;height:54px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.words{font-size:19px;font-weight:500;margin-bottom:4px}
+.words .ok{color:var(--ok)}.words .close{color:var(--close);text-decoration:underline dotted}.words .miss{color:var(--miss);text-decoration:underline wavy}
+</style>
+<main class="band" style="padding-top:8px">
+<div class="wrap">
+ <nav class="tabs" role="tablist">
+  <button role="tab" data-tab="together"><span class="lg">Practise together</span><span class="sm">Together</span></button>
+  <button role="tab" data-tab="sound"><span class="lg">Pronunciation</span><span class="sm">Sounds</span></button>
+  <button role="tab" data-tab="cards"><span class="lg">Phrase cards</span><span class="sm">Cards</span></button>
+  <button role="tab" data-tab="book"><span class="lg">Phrasebook</span><span class="sm">Phrases</span></button>
+  <button role="tab" data-tab="plan"><span class="lg">Plan to April</span><span class="sm">Plan</span></button>
+ </nav>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.cue{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.who{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;padding:4px 12px;border-radius:99px;background:var(--soft)}
+.who.L{background:var(--sun);color:var(--sunink)}
+.cue .en{font-size:clamp(24px,3.4vw,34px);font-weight:500;line-height:1.2;margin:16px 0 14px}
+.cue .es{font-size:20px;color:var(--leaf);font-weight:500;min-height:1.6em;display:flex;gap:10px;align-items:center}
+.cue .hidden{color:var(--muted);font-weight:400;font-size:16px}
+.prog{height:6px;background:var(--soft);border-radius:9px;margin:20px 0 16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.side h3{font-size:16px;margin-bottom:8px}
+.log{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;padding-right:4px}
+.log div{padding:8px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.log div.L{background:light-dark(#fff3d6,#2c2510)}
+.log small{display:block;color:var(--muted);font-size:13px}
+.curve{margin-top:16px;border:1.5px dashed var(--sun);border-radius:16px;padding:14px 16px;display:none}
+.curve.on{display:block}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+ <section class="panel" id="p-together">
+  <h2 style="font-size:28px">Role-play a real situation</h2>
+  <p class="sub">One of you is the traveller, one is the Tico. On your turn, read the English and <b>say the Spanish out loud</b>, into the mic if you want it checked. The local can throw a curveball any time to force some improvising.</p>
+  <div class="chips" id="scenes"></div>
+  <div class="stage">
+   <div>
+    <div class="cue" id="cue"></div>
+    <div class="curve" id="curve"></div>
+   </div>
+   <div class="side">
+    <div class="row" style="margin-bottom:14px">
+     <button id="swap">Swap roles</button>
+     <label class="row note"><input type="checkbox" id="easy" style="width:20px;height:20px"> Show Spanish straight away</label>
+    </div>
+    <h3>Conversation so far</h3>
+    <div class="log" id="log"></div>
+   </div>
+  </div>
+ </section>
+
+<style>
+.drill .es{font-size:clamp(26px,3.6vw,36px);color:var(--ink);font-weight:700;line-height:1.2;margin:14px 0 6px;display:block}
+.drill .en{font-size:17px;color:var(--muted);margin:0 0 18px}
+.judge{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.tip{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tip h3{font-size:17px}.tip p{margin:0;font-size:15px;color:var(--muted)}
+.tip button{align-self:start;margin-top:auto}
+.warn{background:light-dark(#fff3d6,#2c2510);border-radius:14px;padding:12px 16px;font-size:15px;margin-bottom:16px;max-width:760px}
+</style>
+ <section class="panel" id="p-sound" hidden>
+  <h2 style="font-size:28px">Pronunciation coach</h2>
+  <p class="sub">Listen, say it, and see which words came across clearly. Green was understood, amber was close, red was missed. If the phone's Spanish speech recognition understands you, a Tico almost certainly will.</p>
+  <div id="micWarn"></div>
+  <div class="row" style="margin-bottom:18px"><div class="chips" id="whoSound" style="margin:0"></div><select id="sdeck" aria-label="Topic"></select></div>
+  <div class="stats" id="sstats"></div>
+  <div class="cardbox"><div class="cue drill" id="drill"></div></div>
+  <h3 style="font-size:22px;margin:36px 0 4px">Spanish sounds English speakers trip on</h3>
+  <p class="sub">Each has a practice phrase you can test straight away.</p>
+  <div class="tips" id="tips"></div>
+ </section>
+
+<style>
+.cardbox{max-width:680px}
+.stats{display:flex;flex-wrap:wrap;gap:24px;margin:0 0 18px}
+.stats b{display:block;font-size:30px;line-height:1.1}
+.stats span{font-size:13px;color:var(--muted)}
+.meter{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:-8px 0 20px;max-width:680px}.meter i{display:block;height:100%;background:var(--sun)}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+</style>
+ <section class="panel" id="p-cards" hidden>
+  <h2 style="font-size:28px">Phrase cards</h2>
+  <p class="sub">Each of you has your own deck, spaced out so phrases you know come back less often. Say each one out loud before you flip. Ten minutes a day is plenty.</p>
+  <div class="row" style="margin-bottom:18px"><div class="chips" id="whoCards" style="margin:0"></div><select id="deck" aria-label="Topic"></select></div>
+  <div class="stats" id="stats"></div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="cardbox"><div class="cue" id="card"></div></div>
+ </section>
+
+<style>
+.search{width:100%;max-width:520px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;margin-bottom:18px}
+.cat{margin:22px 0 8px;font-size:18px;color:var(--leaf)}
+.ph{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ph .es{font-weight:500}.ph .en{color:var(--muted)}.ph small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.badge{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
+@media(max-width:600px){.ph{grid-template-columns:44px minmax(0,1fr) auto}.ph .en{grid-column:2/4}}
+</style>
+ <section class="panel" id="p-book" hidden>
+  <h2 style="font-size:28px">Phrasebook</h2>
+  <p class="sub">Every phrase in the trainer, with Costa Rican usage notes and each learner's best pronunciation score.</p>
+  <input class="search" id="q" type="search" placeholder="Search Spanish or English, e.g. bill, bus, sloth">
+  <div id="book"></div>
+ </section>
+
+<style>
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:10px 0 28px}
+.phase{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.phase.now{border-color:var(--sun);box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 35%,transparent)}
+.phase h3{font-size:18px;margin:4px 0 8px}.phase .when{font-size:13px;color:var(--muted)}
+.phase ul,.week ul{margin:0;padding-left:18px}.phase li,.week li{margin:4px 0}
+.week{max-width:70ch}
+</style>
+ <section class="panel" id="p-plan" hidden>
+  <h2 style="font-size:28px">Getting from Duolingo to real conversations</h2>
+  <p class="sub" id="planIntro"></p>
+  <div class="phases" id="phases"></div>
+  <div class="week">
+   <h3 style="font-size:20px;margin-bottom:8px">A weekly rhythm for two</h3>
+   <ul>
+    <li><b>Daily, apart (10 min):</b> five phrases in the pronunciation coach, then your phrase cards. Keep your Duolingo streak if you enjoy it.</li>
+    <li><b>Three evenings a week, together (15 min):</b> one role-play scene with the mic on, then swap roles and run it again.</li>
+    <li><b>Once a week:</b> a Spanish-only dinner. Order, chat and argue about the washing-up using only what you know. Use “¿Cómo se dice…?” instead of switching to English.</li>
+    <li><b>Listening:</b> Spanish-language podcasts or TV with Spanish subtitles a couple of times a week. Latin American Spanish is closer to what you'll hear than Spain's.</li>
+   </ul>
+  </div>
+ </section>
+</div>
+</main>
+
+<style>
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}.toast.on{opacity:1}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px 40px}
+</style>
+<div class="toast" id="toast" role="status"></div>
+<footer>Progress is saved on this device. Prices and times in the scenes are examples for practice.</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
